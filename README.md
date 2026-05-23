@@ -75,27 +75,45 @@ The included [`synthetic_cases.json`](synthetic_cases.json) contains two illustr
 
 ## Run Locally
 
-1. Clone the repository:
+You can run the agent in two ways: as a command-line script or as an HTTP server.
 
-   ```bash
-   git clone https://github.com/your-org/due-diligence-agent.git
-   cd due-diligence-agent
-   ```
+### 1. As a CLI Agent
 
-2. Copy the environment file and set your API key:
+Runs the pipeline and prints the results to the terminal.
 
-   ```bash
-   cp .env.example .env
-   # Edit .env and replace MY_GEMINI_API_KEY with your actual key
-   ```
+```bash
+export GEMINI_API_KEY="your-api-key"
+go run ./cmd/agent/
+```
 
-3. Install dependencies and run:
+### 2. As an HTTP Server (Cloud Run Ready)
 
-   ```bash
-   export GEMINI_API_KEY="your-api-key"
-   go mod tidy
-   go run ./cmd/agent/
-   ```
+Starts a web server on port 8080. When you access it, it evaluates cases and returns JSON.
+
+```bash
+export GEMINI_API_KEY="your-api-key"
+export PORT=8080 # Optional, defaults to 8080
+go run ./cmd/server/
+```
+
+Test it in another terminal:
+```bash
+curl http://localhost:8080
+```
+
+## Deploy to Google Cloud Run
+
+This project includes a `Dockerfile` ready for Cloud Run deployment.
+
+1. Ensure you have the `gcloud` CLI installed and authenticated.
+2. Run the deploy command from the project root:
+
+```bash
+gcloud run deploy due-diligence-agent \
+  --source . \
+  --set-env-vars GEMINI_API_KEY="your-api-key" \
+  --allow-unauthenticated
+```
 
 ## Tech Stack
 

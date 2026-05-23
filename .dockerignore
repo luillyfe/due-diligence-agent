@@ -1,0 +1,20 @@
+# Version control
+.git
+.gitignore
+
+# Go
+vendor/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Local environment
+.env
+.env.*
+
+# IDEs
+.idea/
+.vscode/
+*.swp

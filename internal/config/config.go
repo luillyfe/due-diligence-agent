@@ -17,6 +17,9 @@ type Config struct {
 
 	// DataPath is the filesystem path to the JSON cases file.
 	DataPath string
+
+	// Port is the HTTP server port (default: 8080). Required for Cloud Run.
+	Port string
 }
 
 // Load reads configuration from environment variables and validates
@@ -37,9 +40,15 @@ func Load() (*Config, error) {
 		dataPath = "data/synthetic_cases.json"
 	}
 
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
 	return &Config{
 		GeminiAPIKey: apiKey,
 		ModelName:    modelName,
 		DataPath:     dataPath,
+		Port:         port,
 	}, nil
 }
