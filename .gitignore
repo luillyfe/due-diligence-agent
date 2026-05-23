@@ -1,0 +1,24 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+due-diligence-agent
+
+# Test binary
+*.test
+
+# Go workspace
+go.work
+go.work.sum
+
+# OS
+.DS_Store
+
+# Env
+.env*
+!.env.example
+
+# Logs
+*.log

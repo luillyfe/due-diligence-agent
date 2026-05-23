@@ -1,0 +1,46 @@
+[
+  {
+    "asset_id": "prop_101_hvac",
+    "seller_claim": {
+      "asset_type": "HVAC",
+      "action": "Replaced",
+      "date_claimed": "2025-06-15T00:00:00Z",
+      "cost_claimed": 12500.00,
+      "contractor_name": "Bay Area Climate Control"
+    },
+    "visual_truth": {
+      "asset_type": "HVAC",
+      "observed_state": "New",
+      "confidence_score": 0.95,
+      "notes": "Carrier unit observed outside main structure. Clean coils."
+    },
+    "legal_reality": {
+      "permit_number": "PMT-2025-88391",
+      "asset_type": "HVAC",
+      "status": "Finaled",
+      "date_issued": "2025-06-10T00:00:00Z"
+    }
+  },
+  {
+    "asset_id": "prop_101_roof",
+    "seller_claim": {
+      "asset_type": "Roof",
+      "action": "Replaced",
+      "date_claimed": "2025-08-22T00:00:00Z",
+      "cost_claimed": 28000.00,
+      "contractor_name": "Apex Roofing Pros"
+    },
+    "visual_truth": {
+      "asset_type": "Roof",
+      "observed_state": "Degraded",
+      "confidence_score": 0.88,
+      "notes": "Significant asphalt shingle curling, heavy moss accumulation. Appears older than 10 years."
+    },
+    "legal_reality": {
+      "permit_number": "NONE",
+      "asset_type": "Roof",
+      "status": "None",
+      "date_issued": "0001-01-01T00:00:00Z"
+    }
+  }
+]
